@@ -193,7 +193,9 @@ func krill403ProbeURL(a *Account) (string, bool) {
 	if err != nil || u.Scheme != "https" || u.User != nil || u.RawQuery != "" || u.Fragment != "" || u.Port() != "" || u.Path != "/_krill_codex_egress" {
 		return "", false
 	}
-	if u.Host != "sub2api.9gpt.net" && u.Host != "ovh003.ip.xiannai.me" {
+	switch u.Host {
+	case "sub2api.9gpt.net", "ovh003.ip.xiannai.me", "videotmpdirect.opencodex.uk":
+	default:
 		return "", false
 	}
 	return u.String() + "/v1/responses", true

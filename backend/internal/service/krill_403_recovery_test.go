@@ -225,6 +225,14 @@ func TestKrill403ProbeRestoresOnlyExactCompletedResult(t *testing.T) {
 	}
 }
 
+func TestKrill403ProbeAcceptsSGP011(t *testing.T) {
+	a := krillTestAccount()
+	a.Credentials["base_url"] = "https://videotmpdirect.opencodex.uk/_krill_codex_egress"
+	endpoint, ok := krill403ProbeURL(a)
+	require.True(t, ok)
+	require.Equal(t, "https://videotmpdirect.opencodex.uk/_krill_codex_egress/v1/responses", endpoint)
+}
+
 func TestKrill403ProbeRejectsUntrustedEndpoint(t *testing.T) {
 	for _, u := range []string{"http://sub2api.9gpt.net/_krill_codex_egress", "https://evil.example/_krill_codex_egress", "https://user@sub2api.9gpt.net/_krill_codex_egress", "https://sub2api.9gpt.net/_krill_codex_egress?q=x", "https://sub2api.9gpt.net:443/_krill_codex_egress", "https://sub2api.9gpt.net/_krill_codex_egress/other"} {
 		a := krillTestAccount()
